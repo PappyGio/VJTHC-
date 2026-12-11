@@ -1,0 +1,11 @@
+import PageIntro from "../components/PageIntro";
+import { galleryItems } from "../data/content";
+
+function GalleryPage({filter,setFilter,search,setSearch,items}:{filter:string,setFilter:(s:string)=>void,search:string,setSearch:(s:string)=>void,items:typeof galleryItems}) {
+  const categories = ["All","Milestones","Food","Culture","Fashion","Technology"];
+  return <><PageIntro eyebrow="Moments in the archive" title="The gallery." desc="Browse a curated set of VJTHC memory categories. Replace the sample tiles with your approved event photographs, captions, and credits."/><div className="mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8">
+    <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between"><div className="flex flex-wrap gap-2">{categories.map(c=><button key={c} onClick={()=>setFilter(c)} className={`filter-chip ${filter===c?"selected":""}`}>{c}</button>)}</div><label className="flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2.5 md:w-64"><Search size={16} className="text-slate-400"/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search memories..." className="w-full bg-transparent text-sm outline-none"/></label></div>
+    {items.length ? <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{items.map((item,i)=><article key={item.title} className="gallery-card"><div className={`gallery-art ${item.color}`}><span className="art-kicker">{item.year} • VJTHC ARCHIVE</span><strong>{item.mark}</strong><span className="art-index">MEMORY / {String(i+1).padStart(2,"0")}</span></div><div className="p-5"><div className="flex items-center justify-between"><span className="text-[10px] font-black uppercase tracking-widest text-[#a32642]">{item.category}</span><span className="text-xs text-slate-400">{item.year}</span></div><h3 className="mt-2 text-xl font-black">{item.title}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{item.note}</p></div></article>)}</div> : <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center text-slate-500">No matching memories. Try another category or search term.</div>}
+  </div></>;
+}
+export default GalleryPage;
